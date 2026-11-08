@@ -11,6 +11,12 @@ const noRepeatedComparison = require('./rules/no-repeated-comparison.cjs');
 const noRepeatedString = require('./rules/no-repeated-string.cjs');
 const devOnlyChecks = require('./rules/dev-only-checks.cjs');
 const optionsThroughSchema = require('./rules/options-through-schema.cjs');
+const queueThroughKeyedQueue = require('./rules/queue-through-keyed-queue.cjs');
+const callsThroughRpc = require('./rules/calls-through-rpc.cjs');
+const linesThroughLineDecoder = require('./rules/lines-through-line-decoder.cjs');
+const didYouMeanThroughNearestKnown = require('./rules/did-you-mean-through-nearest-known.cjs');
+const describeThroughDescribeValue = require('./rules/describe-through-describe-value.cjs');
+const schemaTextsThroughI18n = require('./rules/schema-texts-through-i18n.cjs');
 const specifierNewline = require('./rules/specifier-newline.cjs');
 const jsxChildCurlyNewline = require('./rules/jsx-child-curly-newline.cjs');
 const jsxChildNewline = require('./rules/jsx-child-newline.cjs');
@@ -37,6 +43,12 @@ const plugin = {
     'no-repeated-string': noRepeatedString,
     'dev-only-checks': devOnlyChecks,
     'options-through-schema': optionsThroughSchema,
+    'queue-through-keyed-queue': queueThroughKeyedQueue,
+    'calls-through-rpc': callsThroughRpc,
+    'lines-through-line-decoder': linesThroughLineDecoder,
+    'did-you-mean-through-nearest-known': didYouMeanThroughNearestKnown,
+    'describe-through-describe-value': describeThroughDescribeValue,
+    'schema-texts-through-i18n': schemaTextsThroughI18n,
     'specifier-newline': specifierNewline,
     'jsx-child-curly-newline': jsxChildCurlyNewline,
     'jsx-child-newline': jsxChildNewline,
@@ -253,6 +265,14 @@ const rules = {
   'lab/dev-only-checks': ERROR,
   // api-input-validation.md: an options object is checked through fundamentool/schema, never by hand (lab D-073)
   'lab/options-through-schema': ERROR,
+  // fundamentals-first.md § 1a: the standard tools' copies — the shape each hand-written one takes (lab D-076 point 4)
+  'lab/queue-through-keyed-queue': ERROR,
+  'lab/calls-through-rpc': ERROR,
+  'lab/lines-through-line-decoder': ERROR,
+  'lab/did-you-mean-through-nearest-known': ERROR,
+  'lab/describe-through-describe-value': ERROR,
+  // i18n.md: in a project with a text set, a schema's message is its key (lab D-076 point 4)
+  'lab/schema-texts-through-i18n': ERROR,
 };
 
 /** React's hook rules (`react: true`): a class of mistakes neither tsc nor a build catches. Errors, not warnings (LAB D-012). */
@@ -271,6 +291,7 @@ const OPTIONS = {
 const OPTION_KEYS = Object.keys(OPTIONS);
 
 /** Edit distance between two words, case aside — for "did you mean". */
+// eslint-disable-next-line lab/did-you-mean-through-nearest-known -- the package imports no fundamentool; research 39 § 3b waits for the owner (lab D-076 point 5)
 function distance(a, b) {
   const aLength = a.length;
   const bLength = b.length;
@@ -297,6 +318,7 @@ function describe(value) {
   if (Array.isArray(value)) {
     return 'an array';
   }
+  // eslint-disable-next-line lab/describe-through-describe-value -- the package imports no fundamentool; research 39 § 3b waits for the owner (lab D-076 point 5)
   return value === null ? 'null' : `${typeof value} ${JSON.stringify(value)}`;
 }
 
@@ -405,6 +427,11 @@ function lab(options = {}) {
         // A test checks options and builds schemas as it needs
         'lab/dev-only-checks': OFF,
         'lab/options-through-schema': OFF,
+        // A test builds its own fakes of channels and streams, and names values as it likes
+        'lab/calls-through-rpc': OFF,
+        'lab/lines-through-line-decoder': OFF,
+        'lab/describe-through-describe-value': OFF,
+        'lab/schema-texts-through-i18n': OFF,
       },
     },
     {

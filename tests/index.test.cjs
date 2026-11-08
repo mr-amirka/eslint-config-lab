@@ -49,14 +49,20 @@ describe('eslint-config-lab', () => {
     ]);
     expect(result.labRule).toBe('error');
     expect(result.pluginRules).toEqual([
+      'calls-through-rpc',
       'declare-before-loop',
+      'describe-through-describe-value',
       'dev-only-checks',
+      'did-you-mean-through-nearest-known',
       'jsx-child-curly-newline',
       'jsx-child-newline',
+      'lines-through-line-decoder',
       'no-length-in-loop-condition',
       'no-repeated-comparison',
       'no-repeated-string',
       'options-through-schema',
+      'queue-through-keyed-queue',
+      'schema-texts-through-i18n',
       'specifier-newline',
     ]);
     expect(result.sameRules).toBe(true);

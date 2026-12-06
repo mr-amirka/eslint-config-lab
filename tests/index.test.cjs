@@ -60,6 +60,7 @@ describe('eslint-config-lab', () => {
       'no-length-in-loop-condition',
       'no-repeated-comparison',
       'no-repeated-string',
+      'no-token-variants-in-flags',
       'options-through-schema',
       'queue-through-keyed-queue',
       'schema-texts-through-i18n',

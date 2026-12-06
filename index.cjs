@@ -9,6 +9,7 @@ const declareBeforeLoop = require('./rules/declare-before-loop.cjs');
 const noLengthInLoopCondition = require('./rules/no-length-in-loop-condition.cjs');
 const noRepeatedComparison = require('./rules/no-repeated-comparison.cjs');
 const noRepeatedString = require('./rules/no-repeated-string.cjs');
+const noTokenVariantsInFlags = require('./rules/no-token-variants-in-flags.cjs');
 const devOnlyChecks = require('./rules/dev-only-checks.cjs');
 const optionsThroughSchema = require('./rules/options-through-schema.cjs');
 const queueThroughKeyedQueue = require('./rules/queue-through-keyed-queue.cjs');
@@ -41,6 +42,7 @@ const plugin = {
     'no-length-in-loop-condition': noLengthInLoopCondition,
     'no-repeated-comparison': noRepeatedComparison,
     'no-repeated-string': noRepeatedString,
+    'no-token-variants-in-flags': noTokenVariantsInFlags,
     'dev-only-checks': devOnlyChecks,
     'options-through-schema': optionsThroughSchema,
     'queue-through-keyed-queue': queueThroughKeyedQueue,
@@ -261,6 +263,8 @@ const rules = {
   'lab/no-repeated-comparison': ERROR,
   // coding.md §1: a value 3+ times in a module is a constant (lab D-017; on by default since 0.3.0 — D-017.3)
   'lab/no-repeated-string': ERROR,
+  // coding.md §17.7 (minotation `mne`): a flag is a state name, not a token — the owner's correction of 2026-12-06
+  'lab/no-token-variants-in-flags': ERROR,
   // api-input-validation.md: a check of options runs only in development; a schema is built on first use (lab D-023)
   'lab/dev-only-checks': ERROR,
   // api-input-validation.md: an options object is checked through fundamentool/schema, never by hand (lab D-073)

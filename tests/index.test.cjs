@@ -62,6 +62,7 @@ describe('eslint-config-lab', () => {
       'no-repeated-string',
       'no-token-variants-in-flags',
       'options-through-schema',
+      'props-destructured-once',
       'queue-through-keyed-queue',
       'schema-texts-through-i18n',
       'specifier-newline',

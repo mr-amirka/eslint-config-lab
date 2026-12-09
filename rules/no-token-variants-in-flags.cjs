@@ -1,8 +1,7 @@
 'use strict';
 
-/** The merge functions whose last arguments are flags (minotation's `mne` and the function `mnClass` returns). */
+/** The merge function whose last arguments are flags — minotation's `mne` (and the function `mnClass` returns). */
 const MERGE = 'mne';
-const BASE = 'mnClass';
 
 /** The tag of a token: its leading run of lowercase letters (`asFE` → `as`, `mine` → `mine`). */
 const TAG = /^[a-z]+/;

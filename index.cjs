@@ -11,6 +11,8 @@ const noRepeatedComparison = require('./rules/no-repeated-comparison.cjs');
 const noRepeatedString = require('./rules/no-repeated-string.cjs');
 const noTokenVariantsInFlags = require('./rules/no-token-variants-in-flags.cjs');
 const propsDestructuredOnce = require('./rules/props-destructured-once.cjs');
+const componentPerFolder = require('./rules/component-per-folder.cjs');
+const pageHoldsNoState = require('./rules/page-holds-no-state.cjs');
 const devOnlyChecks = require('./rules/dev-only-checks.cjs');
 const optionsThroughSchema = require('./rules/options-through-schema.cjs');
 const queueThroughKeyedQueue = require('./rules/queue-through-keyed-queue.cjs');
@@ -45,6 +47,8 @@ const plugin = {
     'no-repeated-string': noRepeatedString,
     'no-token-variants-in-flags': noTokenVariantsInFlags,
     'props-destructured-once': propsDestructuredOnce,
+    'component-per-folder': componentPerFolder,
+    'page-holds-no-state': pageHoldsNoState,
     'dev-only-checks': devOnlyChecks,
     'options-through-schema': optionsThroughSchema,
     'queue-through-keyed-queue': queueThroughKeyedQueue,
@@ -270,6 +274,11 @@ const rules = {
   // coding.md §8.5 (the React form of §6.3): a prop read more than once is destructured at the top — the owner's
   // correction of 2026-12-06 23:12
   'lab/props-destructured-once': ERROR,
+  // coding.md §17.15 (the owner's correction of 2026-12-09): a component is a folder named after it, its parts are folders
+  // under it, and `index.tsx` is the folder's own file
+  'lab/component-per-folder': ERROR,
+  // coding.md §17.16: a page is a composition — state lives in the smallest part that shows it
+  'lab/page-holds-no-state': ERROR,
   // api-input-validation.md: a check of options runs only in development; a schema is built on first use (lab D-023)
   'lab/dev-only-checks': ERROR,
   // api-input-validation.md: an options object is checked through fundamentool/schema, never by hand (lab D-073)

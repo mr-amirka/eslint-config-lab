@@ -50,6 +50,7 @@ describe('eslint-config-lab', () => {
     expect(result.labRule).toBe('error');
     expect(result.pluginRules).toEqual([
       'calls-through-rpc',
+      'component-per-folder',
       'declare-before-loop',
       'describe-through-describe-value',
       'dev-only-checks',
@@ -62,6 +63,7 @@ describe('eslint-config-lab', () => {
       'no-repeated-string',
       'no-token-variants-in-flags',
       'options-through-schema',
+      'page-holds-no-state',
       'props-destructured-once',
       'queue-through-keyed-queue',
       'schema-texts-through-i18n',

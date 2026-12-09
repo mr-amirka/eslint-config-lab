@@ -28,25 +28,31 @@ tester.run(
     invalid: [
       {
         code: 'bubbleClass({ asFE: item.mine, asFS: !item.mine })',
-        errors: [{
-          messageId: 'pair',
-          data: {
-            first: 'asFE',
-            second: 'asFS',
+        errors: [
+          {
+            messageId: 'pair',
+            data: {
+              first: 'asFE',
+              second: 'asFS',
+            },
           },
-        }],
+        ],
       },
       {
         code: "mne('dF', { dN: closed, dB: open })",
-        errors: [{
-          messageId: 'pair',
-        }],
+        errors: [
+          {
+            messageId: 'pair',
+          },
+        ],
       },
       {
-        code: "chipClass({ bgF00: error, bg0F0: ok })",
-        errors: [{
-          messageId: 'pair',
-        }],
+        code: 'chipClass({ bgF00: error, bg0F0: ok })',
+        errors: [
+          {
+            messageId: 'pair',
+          },
+        ],
       },
     ],
   },

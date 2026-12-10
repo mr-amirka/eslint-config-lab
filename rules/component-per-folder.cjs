@@ -93,6 +93,14 @@ function componentNameOf(declaration) {
   return undefined;
 }
 
+/** Parses a sibling file — this rule's one look outside the file it is given (a folder's own `index.tsx`). */
+const {
+  parse,
+} = require('@typescript-eslint/parser');
+
+/** What each folder's `index.tsx` is, once read: `true` when it is the folder's component, `false` for a barrel. */
+const folders = new Map();
+
 /** Every component a file exports, default exports included. */
 function exportedComponents(program) {
   const names = [];
@@ -113,6 +121,33 @@ function exportedComponents(program) {
   return names;
 }
 
+/** Is this folder's own file the folder's component — `ChatsPage/index.tsx` exporting `ChatsPage`? */
+function isComponentFolder(dir, folder) {
+  if (folders.has(dir)) {
+    return folders.get(dir);
+  }
+  const own = path.join(dir, INDEX);
+  let answer = false;
+  if (fs.existsSync(own)) {
+    try {
+      const program = parse(fs.readFileSync(own, 'utf8'), {
+        ecmaVersion: 'latest',
+        sourceType: 'module',
+        ecmaFeatures: {
+          jsx: true,
+        },
+      });
+      answer = exportedComponents(program).includes(folder);
+    } catch {
+      // A file that does not parse is the parser's report, not this rule's: its folder stays unknown, and nothing here
+      // depends on a broken file.
+      answer = false;
+    }
+  }
+  folders.set(dir, answer);
+  return answer;
+}
+
 /**
  * 17-view-components.md §17.15: a component is a folder, named after the component, and its own file is the folder's
  * `index.tsx`. Two things follow, and both are checkable from the file the linter is given:
@@ -123,7 +158,11 @@ function exportedComponents(program) {
  *   `LevelScreen/LevelPlay/index.tsx` — deeper into the parent's hierarchy, where the tree reads as the component tree.
  *
  * A kind's folder (`L0/Button/`) is not touched: its `index.ts` (not `.tsx`) exports several versions, and a version is a
- * file of the kind, not a component with a folder of its own. Only a folder that has a component (`index.tsx`) is one.
+ * file of the kind, not a component with a folder of its own. **A folder is one only when its `index.tsx` is its
+ * component** — exports the component named after the folder. A folder of modules with a barrel (`navigation/index.tsx`
+ * exporting `./nav` and `./NavigationHost`) is a folder of *modules*: its parts stay files, and this rule leaves them be
+ * (the owner's tree, 2026-12-10 — the first version of this rule took any `index.tsx` for a component and reported a
+ * barrel's neighbours).
  *
  * @example
  * // ❌ src/NodesPage/LeftColumn/index.tsx — the folder is LeftColumn, the component is CatalogColumn
@@ -172,8 +211,8 @@ module.exports = {
           }
           return;
         }
-        const sibling = path.join(path.dirname(filename), INDEX);
-        if (!fs.existsSync(sibling)) {
+        const dir = path.dirname(filename);
+        if (!isComponentFolder(dir, folder)) {
           return;
         }
         for (const name of names) {

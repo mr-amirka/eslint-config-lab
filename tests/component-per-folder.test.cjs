@@ -45,6 +45,14 @@ const FLAT = folder('ui', [
   'Frame.tsx',
   'Column.tsx',
 ]);
+/** A folder of modules: its `index.tsx` is a barrel, so its parts stay files (the owner's tree, 2026-12-10). */
+const BARREL = folder('navigation', [
+  'index.tsx',
+  'NavigationHost.tsx',
+]);
+fs.writeFileSync(path.join(BARREL, 'index.tsx'), 'export * from "./nav";\nexport * from "./NavigationHost";');
+fs.writeFileSync(path.join(COLUMN, 'index.tsx'), 'export function LeftColumn() { return <div />; }');
+fs.writeFileSync(path.join(ALONE, 'index.tsx'), 'export function LeftColumn() { return <div />; }');
 
 tester.run(
   'component-per-folder', rule, {
@@ -63,6 +71,11 @@ tester.run(
       {
         filename: path.join(COLUMN, 'levelMenuActions.tsx'),
         code: 'export function levelMenuActions() { return <div />; }',
+      },
+      // a folder of modules: its `index.tsx` is a barrel, not a component — its parts stay files
+      {
+        filename: path.join(BARREL, 'NavigationHost.tsx'),
+        code: 'export const NavigationHostRender = () => <div />;',
       },
       // a kind's folder: `index.ts` exports versions, and a version is a file of the kind, not a component folder
       {
